@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaPulse — Платформа для работы</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#EEF2FF 0%,#FCE7F3 100%);color:#1E293B;line-height:1.5}
+header{background:#fff;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 15px rgba(0,0,0,.05);position:sticky;top:0;z-index:50}
+.logo{font-size:1.5rem;font-weight:900;color:#6366F1;text-decoration:none}
+nav{display:flex;gap:18px}
+nav a{text-decoration:none;color:#475569;font-weight:600;font-size:.92rem}
+nav a:hover{color:#EC4899}
+.btn{padding:11px 22px;border-radius:12px;font-weight:700;cursor:pointer;border:none;font-size:.95rem;transition:.2s}
+.btn-grad{background:linear-gradient(135deg,#6366F1,#EC4899);color:#fff;box-shadow:0 6px 18px rgba(236,72,153,.35)}
+.btn-grad:hover{transform:translateY(-2px)}
+.btn-out{background:#fff;border:2px solid #6366F1;color:#6366F1}
+.wrap{max-width:1060px;margin:0 auto;padding:0 5%}
+.hero{text-align:center;padding:50px 0 35px}
+.tag{display:inline-block;background:#DBEAFE;color:#1D4ED8;padding:5px 14px;border-radius:99px;font-weight:700;font-size:.82rem;margin-bottom:14px}
+.hero h1{font-size:2.7rem;line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:#EC4899}
+.hero p{font-size:1.12rem;color:#475569;max-width:650px;margin:0 auto 24px}
+.box{background:#fff;border-radius:24px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.06);margin-bottom:40px}
+.about-grid,.forms-grid,.chat-sec{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:45px;align-items:start}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#F8FAFC;padding:16px;border-radius:14px;text-align:center;border:1px solid #E2E8F0}
+.stat b{font-size:1.6rem;color:#6366F1;display:block}
+.sec-title{text-align:center;font-size:1.95rem;margin-bottom:22px}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:45px}
+.t-card{background:#fff;padding:22px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.05);border-bottom:4px solid #6366F1}
+.t-card:nth-child(even){border-bottom-color:#EC4899}
+.toggle{display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:26px;font-weight:700}
+.sw{width:50px;height:26px;background:#CBD5E1;border-radius:99px;position:relative;cursor:pointer}
+.sw.on{background:#6366F1}
+.knob{width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s}
+.sw.on .knob{left:27px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin-bottom:45px}
+.card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 8px 25px rgba(0,0,0,.06);display:flex;flex-direction:column;justify-content:space-between;border:2px solid transparent;position:relative}
+.card.pop{border-color:#EC4899;background:linear-gradient(180deg,#fff 0%,#FDF2F8 100%)}
+.badge{position:absolute;top:-12px;right:20px;background:#EC4899;color:#fff;padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700}
+.price{font-size:2.2rem;font-weight:900;margin:10px 0}
+.price small{font-size:.95rem;color:#64748B;font-weight:500}
+ul{list-style:none;margin-bottom:20px}
+li{margin-bottom:8px;color:#334155}
+li::before{content:"✔ ";color:#10B981;font-weight:900}
+.form-card{background:#fff;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.07);border-top:5px solid #6366F1}
+.form-card.pink{border-top-color:#EC4899}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+.fg input,.fg select{width:100%;padding:10px;border:1.5px solid #CBD5E1;border-radius:10px;font-size:.95rem}
+.ok{display:none;margin-top:12px;padding:10px;background:#D1FAE5;color:#065F46;border-radius:10px;font-weight:700;text-align:center}
+.hints{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.hint-item{background:#F8FAFC;border:1.5px solid #E2E8F0;padding:12px 16px;border-radius:14px;cursor:pointer;font-weight:600;transition:.2s}
+.hint-item:hover{border-color:#6366F1;background:#EEF2FF}
+.inline-chat{background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.08);overflow:hidden;border:2px solid #E0E7FF}
+.c-head{background:linear-gradient(135deg,#6366F1,#EC4899);color:#fff;padding:14px 18px;font-weight:700}
+.c-msgs{height:240px;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#F8FAFC}
+.m{padding:9px 13px;border-radius:14px;font-size:.9rem;max-width:85%}
+.m.b{background:#fff;border:1px solid #E2E8F0;align-self:flex-start}
+.m.u{background:#6366F1;color:#fff;align-self:flex-end}
+.c-in{display:flex;border-top:1px solid #E2E8F0;background:#fff}
+.c-in input{flex:1;border:none;padding:12px;outline:none;font-size:.95rem}
+.c-in button{background:#6366F1;color:#fff;border:none;padding:0 18px;font-weight:700;cursor:pointer}
+footer{text-align:center;padding:24px;color:#64748B;font-size:.9rem}
+@media(max-width:768px){.about-grid,.forms-grid,.chat-sec{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="logo">⚡ NovaPulse</a>
+  <nav>
+    <a href="#about">О компании</a>
+    <a href="#trust">Гарантии</a>
+    <a href="#pricing">Тарифы</a>
+    <a href="#actions">ЛК и подписка</a>
+    <a href="#support">Чат поддержки</a>
+  </nav>
+  <button class="btn btn-grad" onclick="document.getElementById('actions').scrollIntoView({behavior:'smooth'})">Создать ЛК / Подписка</button>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="tag">✨ Платформа №1 для командной работы</div>
+    <h1>Управляйте проектами <span>ярко и без стресса</span></h1>
+    <p>Единое облачное пространство для задач, аналитики и автоматизации рутины со встроенным ИИ-помощником.</p>
+    <button class="btn btn-grad" onclick="document.getElementById('actions').scrollIntoView({behavior:'smooth'})">Перейти к регистрации и подписке ↓</button>
+  </section>
+
+  <section class="box about-grid" id="about">
+    <div>
+      <h2 style="margin-bottom:10px">О компании NovaPulse</h2>
+      <p style="color:#475569;margin-bottom:10px">Мы разрабатываем современные облачные решения с 2022 года. Платформа объединяет планировщик задач, хранение файлов и ИИ-аналитику.</p>
+      <p style="color:#475569">Все данные защищены шифрованием, а живая поддержка отвечает за 2 минуты 24/7.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>45 000+</b><span>Клиентов</span></div>
+      <div class="stat"><b>99.98%</b><span>Аптайм</span></div>
+      <div class="stat"><b>4.9 ★</b><span>Рейтинг</span></div>
+      <div class="stat"><b>24/7</b><span>Поддержка</span></div>
+    </div>
+  </section>
+
+  <section id="trust">
+    <h2 class="sec-title">Почему нам можно доверять</h2>
+    <div class="trust-grid">
+      <div class="t-card"><div style="font-size:1.8rem">🛡️</div><h4>Защита данных</h4><p>Серверы в РФ, SSL-шифрование и ежедневное копирование по 152-ФЗ.</p></div>
+      <div class="t-card"><div style="font-size:1.8rem">💸</div><h4>Возврат за 14 дней</h4><p>Если сервис не подойдет, вернем 100% оплаты без лишних вопросов.</p></div>
+      <div class="t-card"><div style="font-size:1.8rem">⚡</div><h4>Без сбоев 24/7</h4><p>Облачная инфраструктура гарантирует доступ к проектам в любую секунду.</p></div>
+      <div class="t-card"><div style="font-size:1.8rem">🤝</div><h4>Честные условия</h4><p>Никаких скрытых списаний — отмена подписки в один клик.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 class="sec-title" style="margin-bottom:12px">Тарифные планы</h2>
+    <div class="toggle">
+      <span>Помесячно</span>
+      <div class="sw" id="sw" onclick="tog()"><div class="knob"></div></div>
+      <span>На год <span style="background:#10B981;color:#fff;padding:2px 8px;border-radius:99px;font-size:.75rem">-20%</span></span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div><h3>Старт</h3><div class="price">0 ₽ <small>/ мес</small></div><ul><li>До 3 проектов</li><li>Базовая аналитика</li><li>Доступ с телефона и ПК</li></ul></div>
+        <button class="btn btn-out" onclick="pick('Старт (0 ₽ / мес)')">Выбрать тариф</button>
+      </div>
+      <div class="card pop">
+        <div class="badge">🔥 Хит</div>
+        <div><h3>Профи</h3><div class="price"><span id="p1">490 ₽</span> <small>/ мес</small></div><ul><li>Безлимит проектов</li><li>Встроенный ИИ-помощник</li><li>Поддержка 24/7</li></ul></div>
+        <button class="btn btn-grad" onclick="pick('Профи ('+document.getElementById('p1').innerText+' / мес)')">Выбрать тариф</button>
+      </div>
+      <div class="card">
+        <div><h3>Команда</h3><div class="price"><span id="p2">1 290 ₽</span> <small>/ мес</small></div><ul><li>До 20 участников</li><li>Облако на 2 ТБ</li><li>Персональный менеджер</li></ul></div>
+        <button class="btn btn-out" onclick="pick('Команда ('+document.getElementById('p2').innerText+' / мес)')">Выбрать тариф</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="actions">
+    <h2 class="sec-title">Личный кабинет и подписка</h2>
+    <div class="forms-grid">
+      <div class="form-card">
+        <h3>👤 Создать личный кабинет</h3>
+        <p style="color:#64748B;font-size:.9rem;margin-bottom:14px">Зарегистрируйтесь для доступа к рабочему пространству.</p>
+        <form onsubmit="done(event,'ok1')">
+          <div class="fg"><label>Ваше имя</label><input type="text" placeholder="Александр" required></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="alex@mail.ru" required></div>
+          <div class="fg"><label>Пароль</label><input type="password" placeholder="••••••••" required></div>
+          <button type="submit" class="btn btn-out" style="width:100%">Создать аккаунт</button>
+          <div class="ok" id="ok1">🎉 Личный кабинет успешно создан!</div>
